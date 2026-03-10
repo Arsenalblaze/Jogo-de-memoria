@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de memória</title>
+
+    <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0a3c2f;
+
+}
+
+.conteudo{
+    
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    background: #0d614b;
+    padding: 40px 60px;
+}
+
+h2{
+    font-size: 3em;
+    color: #267c65;
+    background: #fff;
+    border: none;
+    font-size: 1.5em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.recomecar{
+    padding: 15px 20px;
+    color: #267c65;
+    background: #fff;
+    border: none;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 600 ;
+}
+.recomecar:focus{
+    color: #fff;
+    background: #267c65;
+}
+
+.jogo{
+width: 480px;
+height: 540px;
+display: flex; 
+flex-wrap: wrap;
+ 
+transform-style: preserve-3d;
+perspective: 500px;background-color: aliceblue;
+}
+
+.topo{
+   width: 500px;
+height: 540px;
+display: flex;
+flex-wrap: wrap;
+
+transform-style: preserve-3d;
+perspective: 500px; 
+}
+
+.item{
+    width: 120px;
+     display: flex;
+justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    background: #fff;
+    transition: 0.25s;
+    transform: rotateY(180deg);
+     opacity: 0;
+     margin-left: -120px;
+    
+}
+
+
+.tras{
+       width: 120px;
+     display: flex;
+justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    background: #fff;
+    transition: 0.25s;
+    transform: rotateY(180deg);
+}
+
+
+
+.item.caixaAbre{
+    transform: rotateY(0deg);
+     
+}
+
+.item::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #209d7b;
+     height: 30px;
+    transition: 0.25s;
+    transform: rotateY(0deg);
+     backface-visibility: hidden;
+     opacity: 0.1;
+}
+
+.caixaAbre:after,
+ .caixaEncontrada:after{ 
+    transform: rotateY(180deg);
+    
+}
+    </style>
+</head>
+<body>
+
+    <div class="conteudo">
+        <h2>Jogo de memória</h2>
+        <div class="jogo">
+        </div>
+        <button class="recomecar" onclick="window.location.reload()">Recomeçar jogo</button>
+    </div>
+    
+    <script>
+        const imag =["2eea6c9c-f6ba-495b-bd48-082c7804c747.jpg",
+        "2eea6c9c-f6ba-495b-bd48-082c7804c747.jpg",
+        "4207b32a-6553-40c8-b22c-7fb5863174cd.jpg",
+        "4207b32a-6553-40c8-b22c-7fb5863174cd.jpg",
+        "1599868b-fd80-4675-8d1d-b1b6a7c10e49.jpg",
+        "1599868b-fd80-4675-8d1d-b1b6a7c10e49.jpg",
+        "aac2b33e-cc20-461c-be92-ca87653cb763.jpg",
+        "aac2b33e-cc20-461c-be92-ca87653cb763.jpg",
+        "b24b75fa-3aed-46d7-af1c-0274b613e147.jpg",
+        "b24b75fa-3aed-46d7-af1c-0274b613e147.jpg",
+        "c7d67455-ca7d-4588-ad67-a59637741a5a.jpg",
+        "c7d67455-ca7d-4588-ad67-a59637741a5a.jpg",
+        "ea2d0504-4a06-42fd-9184-73ccfd1e05a6.jpg",
+        "ea2d0504-4a06-42fd-9184-73ccfd1e05a6.jpg",
+        "af81045f-2bec-446e-8661-d2e0b28d6071.jpg",
+        "af81045f-2bec-446e-8661-d2e0b28d6071.jpg"];
+        
+        var Simg = imag.sort(()=> (Math.random() > .5) ? 2 : -1 );
+        for(var i =0; i<imag.length; i++){
+            let caixa = document.createElement("img")
+            let tras = document.createElement("img")
+            let brancoo = document.createElement("div")
+
+            caixa.className = "item";
+            tras.className = "tras";
+            brancoo.className = "topo";
+            caixa.src = Simg[i]
+
+            caixa.onclick = function(){
+
+                
+                  caixa.style.opacity = "1";
+
+                this.classList.add("caixaAbre")
+                setTimeout(function(){
+                    if(document.querySelectorAll(".caixaAbre").length > 1){
+                        if(document.querySelectorAll(".caixaAbre")[0].src == 
+                        document.querySelectorAll(".caixaAbre")[1].src){
+
+                           caixa.style.opacity = "1";
+                           
+                        
+                            document.querySelectorAll(".caixaAbre")[0].classList.add("caixaEncontrada")
+                            document.querySelectorAll(".caixaAbre")[1].classList.add("caixaEncontrada")
+
+                            document.querySelectorAll(".caixaAbre")[1].classList.remove("caixaAbre")
+                            document.querySelectorAll(".caixaAbre")[0].classList.remove("caixaAbre")
+
+                            if(document.querySelectorAll(".caixaEncontrada").length == imag.length){
+                                alert("Ganhou");
+
+                            }
+                        }else{
+                            caixa.style.opacity = "0";
+                            
+                             document.querySelectorAll(".caixaAbre")[1].style.opacity = "0"; 
+                            document.querySelectorAll(".caixaAbre")[0].style.opacity = "0"; 
+                            document.querySelectorAll(".caixaAbre")[1].classList.remove("caixaAbre")
+                            document.querySelectorAll(".caixaAbre")[0].classList.remove("caixaAbre")
+                            
+                        }
+                    }
+                },500)
+            }
+            document.querySelector(".jogo").appendChild(brancoo);
+            document.querySelector(".topo").appendChild(tras);
+            document.querySelector(".topo").appendChild(caixa);
+            
+        } 
+    </script>
+</body>
+</html>
